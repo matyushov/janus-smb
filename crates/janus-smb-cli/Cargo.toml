@@ -1,0 +1,15 @@
+[package]
+name = "janus-smb-cli"
+description = "Management CLI for the janus-smbd daemon: the same control contract (SmbFrontControl) as the orchestrator agent, over a unix socket."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+janus-smb-proto = { path = "../janus-smb-proto" }
+janus-smb-version = { path = "../janus-smb-version" }
+tonic = { workspace = true }
+tokio = { workspace = true }
+# TODO(UDS): tonic over a unix socket for production mode; clap if the hand-written
+# parser becomes cramped.

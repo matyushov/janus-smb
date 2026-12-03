@@ -1,0 +1,21 @@
+[package]
+name = "janus-smb-client"
+description = "The janus client core: the local SMB endpoint, the journal and the mTLS link to the receiver, as a library that runs inside any process. janus-smbd and the janus-smb-ffi SDK are thin wrappers over it."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+smb-core = { path = "../smb-core" }
+janus-smb-lib = { path = "../janus-smb-lib", features = ["backend-grpc"] }
+janus-smb-proto = { path = "../janus-smb-proto" }
+tokio = { workspace = true }
+tokio-stream = { version = "0.1", features = ["net"] }
+tonic = { workspace = true }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"
+janus-smb-proto = { path = "../janus-smb-proto" }
+tonic = { workspace = true }
